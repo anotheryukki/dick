@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$USDC - Ultimate Super Dick Coin</title>
+  <link rel="icon" type="image/png" href="usdc transp.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:      #0C2660;
+      --blue-mid:  #1D4FA0;
+      --blue-pill: #2761C3;
+      --sky-pale:  #A8DCEF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ─── SKY BACKGROUND ─── */
+    body {
+      font-family: 'Manrope', sans-serif;
+      min-height: 100vh;
+      background:
+        /* Edge vignette for depth */
+        radial-gradient(ellipse 160% 100% at 50% 50%, transparent 48%, rgba(4, 12, 38, 0.50) 100%),
+        /* Horizon atmospheric depth */
+        radial-gradient(ellipse 100% 28% at 50% 108%, rgba(12, 50, 140, 0.32) 0%, transparent 65%),
+        /* Sun atmospheric scatter */
+        radial-gradient(ellipse 60% 55% at 92% -8%, rgba(255, 195, 55, 0.14) 0%, transparent 55%),
+        /* Top atmospheric backlight */
+        radial-gradient(ellipse 65% 28% at 50% 0%, rgba(255,255,255,0.11) 0%, transparent 52%),
+        /* Base sky */
+        linear-gradient(180deg,
+          #071A4A 0%,
+          #0F3070 8%,
+          #1C5BB0 22%,
+          #3182CC 40%,
+          #55A8DC 58%,
+          #84C8EF 72%,
+          #AADAF5 83%,
+          #C8EAF7 90%,
+          #DDEEF8 100%
+        );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 32px 20px 90px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Atmospheric grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.32;
+      mix-blend-mode: overlay;
+    }
+
+
+    /* ─── BACKGROUND VIDEO ─── */
+    #bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.09;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    /* ─── BACKGROUND ANIMATION ─── */
+    .bg-fx {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .fx-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+    }
+    .fx-1 {
+      width: 60vw; height: 50vw;
+      background: radial-gradient(circle, rgba(50, 130, 240, 0.52) 0%, transparent 68%);
+      top: -18%; left: -12%;
+      animation: orb1 22s ease-in-out infinite alternate;
+    }
+    .fx-2 {
+      width: 50vw; height: 60vw;
+      background: radial-gradient(circle, rgba(18, 65, 200, 0.44) 0%, transparent 68%);
+      bottom: 5%; right: -8%;
+      animation: orb2 28s ease-in-out infinite alternate;
+    }
+    .fx-3 {
+      width: 42vw; height: 42vw;
+      background: radial-gradient(circle, rgba(60, 160, 255, 0.32) 0%, transparent 68%);
+      top: 42%; left: 38%;
+      animation: orb3 19s ease-in-out infinite alternate;
+    }
+    .fx-4 {
+      width: 35vw; height: 28vw;
+      background: radial-gradient(circle, rgba(100, 180, 255, 0.22) 0%, transparent 68%);
+      top: 15%; right: 20%;
+      animation: orb4 24s ease-in-out infinite alternate;
+    }
+    @keyframes orb1 {
+      0%   { transform: translate(0,   0  ) scale(1);    opacity: 0.65; }
+      100% { transform: translate(18vw, 10vh) scale(1.25); opacity: 1.0; }
+    }
+    @keyframes orb2 {
+      0%   { transform: translate(0,    0   ) scale(1);    opacity: 0.55; }
+      100% { transform: translate(-15vw,-12vh) scale(1.20); opacity: 0.90; }
+    }
+    @keyframes orb3 {
+      0%   { transform: translate(0,   0  ) scale(1);    opacity: 0.35; }
+      100% { transform: translate(-10vw,14vh) scale(1.30); opacity: 0.65; }
+    }
+    @keyframes orb4 {
+      0%   { transform: translate(0,  0  ) scale(1);    opacity: 0.30; }
+      100% { transform: translate(8vw,-9vh) scale(1.15); opacity: 0.60; }
+    }
+
+    /* ─── MAIN STACK ─── */
+    .stack {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 920px;
+      gap: 0;
+    }
+
+    /* ─── FLOATING LOGO ─── */
+    .logo-float {
+      width: 210px;
+      animation: logoFloat 3.4s ease-in-out infinite;
+      filter:
+        drop-shadow(0 20px 40px rgba(12,38,96,0.60))
+        drop-shadow(0 6px 14px rgba(12,38,96,0.35));
+      position: relative;
+      z-index: 15;
+      margin-bottom: 100px;
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.8deg); }
+      50%       { transform: translateY(-22px) rotate(1.8deg); }
+    }
+
+    /* ─── CA CARD ─── */
+    .ca-card {
+      position: relative;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(200, 225, 255, 0.6);
+      border-radius: 20px;
+      overflow: visible;
+      padding: 28px 28px 24px;
+      box-shadow:
+        0 2px 4px rgba(12, 38, 96, 0.03),
+        0 8px 24px rgba(12, 38, 96, 0.10),
+        0 32px 72px rgba(12, 38, 96, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .ca-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(29, 79, 160, 0.45);
+      margin-bottom: 12px;
+    }
+
+    /* CA address box */
+    .ca-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.85);
+      border: 1.5px solid rgba(29, 79, 160, 0.22);
+      border-radius: 14px;
+      padding: 16px 18px;
+      cursor: pointer;
+      user-select: none;
+      transition:
+        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+      box-shadow: 0 2px 8px rgba(12, 38, 96, 0.07);
+    }
+    .ca-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(12, 38, 96, 0.14);
+      border-color: rgba(29, 79, 160, 0.45);
+      background: #fff;
+    }
+    .ca-box:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 4px rgba(12, 38, 96, 0.06);
+    }
+    .ca-box.copied {
+      border-color: rgba(21, 128, 61, 0.45);
+      box-shadow: 0 4px 16px rgba(21, 128, 61, 0.12);
+      background: #f0fdf4;
+    }
+
+    .ca-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--navy);
+      word-break: break-all;
+      line-height: 1.6;
+      flex: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .copy-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--blue-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: background 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ca-box:hover .copy-icon { background: var(--navy); transform: scale(1.12); }
+    .ca-box.copied .copy-icon { background: #15803d; }
+
+    .copy-hint {
+      text-align: center;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--blue-pill);
+      opacity: 0.55;
+      margin-top: 10px;
+    }
+
+    /* ─── CHARACTER ─── */
+    .character {
+      position: absolute;
+      top: -192px;
+      right: -12px;
+      width: 275px;
+      z-index: 25;
+      pointer-events: none;
+      filter: drop-shadow(4px 10px 18px rgba(12,38,96,0.28));
+    }
+
+    /* ─── BUY BUTTON ─── */
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 15px 52px;
+      background: rgba(29, 79, 160, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      border: 1px solid rgba(168, 220, 239, 0.28);
+      box-shadow:
+        0 6px 28px rgba(29, 79, 160, 0.45),
+        0 2px 8px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+      z-index: 10;
+      transition:
+        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+    }
+    .buy-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      background: rgba(29, 79, 160, 1);
+      box-shadow:
+        0 14px 40px rgba(29, 79, 160, 0.58),
+        0 4px 14px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .buy-btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 3px 14px rgba(29, 79, 160, 0.32);
+    }
+
+    /* ─── CHART CARD ─── */
+    .chart-card {
+      position: relative;
+      width: 100%;
+      margin-top: 18px;
+      background: rgba(6, 16, 52, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(40, 88, 200, 0.28);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 2px 6px rgba(4, 12, 40, 0.15),
+        0 12px 36px rgba(4, 12, 40, 0.30),
+        0 40px 80px rgba(4, 12, 40, 0.22),
+        inset 0 1px 0 rgba(60, 130, 255, 0.07);
+    }
+
+    .chart-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(168, 220, 239, 0.42);
+      padding: 18px 22px 0;
+    }
+
+    .chart-frame {
+      width: 100%;
+      height: 490px;
+      border: none;
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* ─── SOCIALS ─── */
+    .socials {
+      display: flex;
+      gap: 14px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      background: rgba(12, 38, 96, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(200, 230, 248, 0.9);
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 50px;
+      border: 1px solid rgba(168, 220, 239, 0.22);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition:
+        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        color 0.15s ease;
+    }
+    .social-btn:hover {
+      transform: translateY(-3px);
+      background: rgba(12, 38, 96, 0.96);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+      color: #fff;
+    }
+    .social-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    .social-btn.tg {
+      background: rgba(23, 69, 138, 0.82);
+      border-color: rgba(100, 180, 240, 0.2);
+    }
+    .social-btn.tg:hover { background: rgba(23, 69, 138, 0.97); }
+
+    /* ─── GAME ─── */
+    .game-card {
+      position: relative;
+      width: 100%;
+      margin-top: 20px;
+      background: rgba(6, 16, 52, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(40, 88, 200, 0.28);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 2px 6px rgba(4, 12, 40, 0.15),
+        0 12px 36px rgba(4, 12, 40, 0.30),
+        0 40px 80px rgba(4, 12, 40, 0.22),
+        inset 0 1px 0 rgba(60, 130, 255, 0.07);
+    }
+    .game-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(168, 220, 239, 0.42);
+      padding: 18px 22px 0;
+    }
+    #flappyCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* ─── COIN TITLE ─── */
+    .coin-title {
+      text-align: left;
+      padding-right: 260px;
+      margin-top: -64px;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 12;
+      width: 100%;
+    }
+    .coin-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(30px, 5.5vw, 66px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: #fff;
+      animation: coinGlow 3.5s ease-in-out infinite;
+    }
+    @keyframes coinGlow {
+      0%, 100% {
+        text-shadow:
+          0 0 20px rgba(85,168,220,0.55),
+          0 0 50px rgba(40,110,230,0.28),
+          0 3px 12px rgba(7,22,68,0.55);
+      }
+      50% {
+        text-shadow:
+          0 0 35px rgba(85,168,220,0.90),
+          0 0 70px rgba(40,110,230,0.50),
+          0 0 110px rgba(85,168,220,0.22),
+          0 3px 12px rgba(7,22,68,0.55);
+      }
+    }
+    .coin-name .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(28px) scale(0.94);
+      animation: wordIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .coin-name .word:nth-child(1) { animation-delay: 0.05s; }
+    .coin-name .word:nth-child(2) { animation-delay: 0.17s; }
+    .coin-name .word:nth-child(3) { animation-delay: 0.29s; }
+    .coin-name .word:nth-child(4) { animation-delay: 0.41s; }
+    @keyframes wordIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .coin-sub {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(168, 220, 239, 0.45);
+      margin-top: 12px;
+      opacity: 0;
+      animation: wordIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.62s forwards;
+    }
+
+    /* ─── SECTION SEPARATORS ─── */
+    .section-sep {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 48px;
+      margin-bottom: 0;
+    }
+    .section-sep-line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent 0%, rgba(12, 38, 96, 0.4) 50%, transparent 100%);
+    }
+    .section-sep-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: rgba(200, 230, 248, 0.92);
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(10, 28, 80, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50px;
+      padding: 6px 20px;
+    }
+
+    /* ─── TYCOON GAME ─── */
+    .tycoon-card {
+      position: relative;
+      width: 100%;
+      margin-top: 20px;
+      background: rgba(6, 16, 52, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(40, 88, 200, 0.28);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 2px 6px rgba(4, 12, 40, 0.15),
+        0 12px 36px rgba(4, 12, 40, 0.30),
+        0 40px 80px rgba(4, 12, 40, 0.22),
+        inset 0 1px 0 rgba(60, 130, 255, 0.07);
+    }
+    .tycoon-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(168, 220, 239, 0.42);
+      padding: 18px 22px 0;
+    }
+    .tycoon-layout {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+    }
+    .t-clicker-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 24px;
+      border-right: 1px solid rgba(40, 88, 200, 0.18);
+      min-height: 320px;
+    }
+    .t-fluid-display { text-align: center; margin-bottom: 18px; }
+    .t-fluid-num {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .t-fluid-unit {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(168, 220, 239, 0.42);
+      margin-top: 5px;
+    }
+    .t-fluid-fps {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(168, 220, 239, 0.52);
+      margin-top: 6px;
+    }
+    .t-clicker-wrap {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .t-particles {
+      position: absolute;
+      inset: -40px;
+      pointer-events: none;
+      z-index: 5;
+      overflow: visible;
+    }
+    .t-clicker-char {
+      width: 155px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      filter: drop-shadow(0 8px 28px rgba(12,38,96,0.55));
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .t-clicker-char:hover {
+      filter: drop-shadow(0 14px 36px rgba(29,79,160,0.75)) brightness(1.1);
+    }
+    .t-clicker-char.t-clicked { transform: scale(0.84) rotate(-5deg); }
+    .t-click-hint {
+      font-family: 'Outfit', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(168, 220, 239, 0.25);
+      margin-top: 10px;
+    }
+    .t-shop-area { padding: 22px 18px; display: flex; flex-direction: column; }
+    .t-shop-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(168, 220, 239, 0.36);
+      margin-bottom: 12px;
+    }
+    .t-upgrade-list { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .t-upgrade-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(40, 88, 200, 0.18);
+      border-radius: 14px;
+      padding: 10px 12px 10px 10px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .t-upgrade-item.t-affordable {
+      border-color: rgba(60, 130, 255, 0.40);
+      background: rgba(60, 130, 255, 0.055);
+    }
+    .t-upgrade-img { width: 52px; height: 52px; object-fit: contain; flex-shrink: 0; }
+    .t-upgrade-info { flex: 1; min-width: 0; }
+    .t-upgrade-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .t-upgrade-desc {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10.5px;
+      color: rgba(168, 220, 239, 0.48);
+      margin-top: 2px;
+    }
+    .t-upgrade-owned {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: rgba(168, 220, 239, 0.32);
+      margin-top: 3px;
+    }
+    .t-upgrade-buy { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .t-upgrade-cost {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(168, 220, 239, 0.6);
+      white-space: nowrap;
+    }
+    .t-upgrade-btn {
+      padding: 6px 14px;
+      background: rgba(29, 79, 160, 0.6);
+      border: 1px solid rgba(60, 130, 255, 0.30);
+      border-radius: 8px;
+      color: rgba(200, 230, 255, 0.92);
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition:
+        background 0.15s ease,
+        transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+    .t-upgrade-btn:not(:disabled):hover {
+      background: rgba(29, 79, 160, 0.95);
+      transform: scale(1.06);
+      box-shadow: 0 4px 16px rgba(29, 79, 160, 0.45);
+    }
+    .t-upgrade-btn:not(:disabled):active { transform: scale(0.95); }
+    .t-upgrade-btn:disabled { opacity: 0.28; cursor: not-allowed; border-color: rgba(40, 88, 200, 0.12); }
+    .t-achieve-section { padding: 14px 20px 16px; border-top: 1px solid rgba(40, 88, 200, 0.15); display: none; }
+    .t-achieve-section.t-visible { display: block; }
+    .t-achieve-header {
+      font-family: 'Outfit', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 200, 80, 0.38);
+      margin-bottom: 10px;
+    }
+    .t-achieve-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .t-achieve-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      background: rgba(255, 200, 50, 0.055);
+      border: 1px solid rgba(255, 200, 50, 0.24);
+      border-radius: 20px;
+      padding: 6px 14px;
+      animation: tBadgePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .t-badge-name { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; color: rgba(255, 210, 85, 0.9); }
+    .t-badge-desc { font-family: 'Manrope', sans-serif; font-size: 10px; color: rgba(255, 195, 60, 0.48); }
+    @keyframes tBadgePop {
+      from { transform: scale(0.55) translateY(8px); opacity: 0; }
+      to   { transform: scale(1)    translateY(0);   opacity: 1; }
+    }
+    .t-float {
+      position: absolute;
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: rgba(168, 220, 239, 0.95);
+      text-shadow: 0 2px 10px rgba(12,38,96,0.75);
+      pointer-events: none;
+      animation: tFloatUp 0.75s ease-out forwards;
+      white-space: nowrap;
+      z-index: 20;
+    }
+    @keyframes tFloatUp {
+      0%   { transform: translateY(0)     scale(1.15); opacity: 1; }
+      60%  { transform: translateY(-38px) scale(0.95); opacity: 0.85; }
+      100% { transform: translateY(-72px) scale(0.75); opacity: 0; }
+    }
+    @media (max-width: 600px) {
+      .tycoon-layout { grid-template-columns: 1fr; }
+      .t-clicker-area { border-right: none; border-bottom: 1px solid rgba(40,88,200,0.18); }
+    }
+
+    /* ─── MEMES ─── */
+    .meme-card {
+      position: relative;
+      width: 100%;
+      margin-top: 20px;
+      background: rgba(6, 16, 52, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(40, 88, 200, 0.28);
+      border-radius: 20px;
+      overflow: hidden;
+      padding-bottom: 20px;
+      box-shadow:
+        0 2px 6px rgba(4, 12, 40, 0.15),
+        0 12px 36px rgba(4, 12, 40, 0.30),
+        inset 0 1px 0 rgba(60, 130, 255, 0.07);
+    }
+    .meme-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(168, 220, 239, 0.42);
+      padding: 18px 22px 14px;
+    }
+    .meme-ticker {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      /* fade edges */
+      mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%);
+    }
+    .meme-track {
+      display: flex;
+      gap: 10px;
+      width: max-content;
+      will-change: transform;
+    }
+    .meme-track.go-left  { animation: memeLeft  75s linear infinite; }
+    .meme-track.go-right { animation: memeRight 85s linear infinite; }
+    .meme-ticker:hover .meme-track { animation-play-state: paused; }
+    .meme-track img {
+      width: 188px;
+      height: 188px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: block;
+    }
+    @keyframes memeLeft  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+    @keyframes memeRight { from { transform: translateX(-50%); } to { transform: translateX(0); }    }
+
+    /* ─── DISCLAIMER ─── */
+    .disclaimer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(7, 26, 74, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(100, 180, 240, 0.18);
+      padding: 9px 28px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: rgba(168, 220, 239, 0.60);
+      z-index: 1000;
+    }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--navy);
+      color: var(--sky-pale);
+      border: 1px solid rgba(168,220,239,0.35);
+      padding: 10px 32px;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 900;
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ─── MUSIC PLAYER ─── */
+    #music-player {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(8, 22, 64, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 50px;
+      padding: 7px 14px 7px 8px;
+      box-shadow: 0 4px 24px rgba(4,12,38,0.45), 0 1px 0 rgba(255,255,255,0.06) inset;
+      transition: width 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    #music-toggle {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: rgba(39,97,195,0.85);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.18s ease, transform 0.15s ease;
+      box-shadow: 0 2px 8px rgba(4,12,38,0.4);
+    }
+    #music-toggle:hover { background: rgba(55,120,230,0.95); transform: scale(1.08); }
+    #music-toggle:active { transform: scale(0.94); }
+    #music-toggle svg { width: 16px; height: 16px; }
+    #music-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow: hidden;
+      max-width: 160px;
+    }
+    #music-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(200,230,248,0.95);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #music-vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #music-vol-icon { color: rgba(160,205,240,0.7); flex-shrink: 0; }
+    #music-vol-icon svg { width: 11px; height: 11px; }
+    #music-vol {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 72px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(39,97,195,0.9) var(--val,70%), rgba(255,255,255,0.15) var(--val,70%));
+      cursor: pointer;
+      outline: none;
+    }
+    #music-vol::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(4,12,38,0.5);
+      transition: transform 0.12s ease;
+    }
+    #music-vol::-webkit-slider-thumb:hover { transform: scale(1.3); }
+    #music-vol::-moz-range-thumb {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(4,12,38,0.5);
+    }
+    @keyframes musicPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    #music-player.playing #music-toggle {
+      animation: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Background video (muted, subtle overlay) -->
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="hf_20260608_233052_4c3d5045-7d1d-4e76-b78c-4607ded092be.mp4" type="video/mp4">
+  </video>
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Ultimate Super Dick.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating music player -->
+  <div id="music-player">
+    <button id="music-toggle" aria-label="Play / pause music">
+      <!-- Play icon (shown when paused) -->
+      <svg id="icon-play" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 2.5a.5.5 0 0 1 .765-.424l9 5a.5.5 0 0 1 0 .848l-9 5A.5.5 0 0 1 4 12.5v-10z"/>
+      </svg>
+      <!-- Pause icon (shown when playing) -->
+      <svg id="icon-pause" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/>
+      </svg>
+    </button>
+    <div id="music-meta">
+      <span id="music-title">Ultimate Super Dick</span>
+      <div id="music-vol-wrap">
+        <span id="music-vol-icon">
+          <svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 4a.5.5 0 0 0-.812-.39L5.825 5.5H3.5A.5.5 0 0 0 3 6v4a.5.5 0 0 0 .5.5h2.325l2.363 1.89A.5.5 0 0 0 9 12V4zm2.354.354a.5.5 0 0 1 0 .707A4.98 4.98 0 0 1 13 8a4.98 4.98 0 0 1-1.646 3.639.5.5 0 0 1-.708-.707A3.98 3.98 0 0 0 12 8a3.98 3.98 0 0 0-1.354-3.332.5.5 0 0 1 .708-.707z"/>
+          </svg>
+        </span>
+        <input type="range" id="music-vol" min="0" max="100" value="70" aria-label="Volume">
+      </div>
+    </div>
+  </div>
+
+  <!-- Background animation orbs -->
+  <div class="bg-fx" aria-hidden="true">
+    <div class="fx-orb fx-1"></div>
+    <div class="fx-orb fx-2"></div>
+    <div class="fx-orb fx-3"></div>
+    <div class="fx-orb fx-4"></div>
+  </div>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <div class="stack">
+
+    <!-- Floating Logo -->
+    <img src="logo usdc transp.png" alt="$USDC Logo" class="logo-float">
+
+    <!-- Coin Title -->
+    <div class="coin-title">
+      <h1 class="coin-name">
+        <span class="word">Ultimate&nbsp;</span><span class="word">Super&nbsp;</span><span class="word">Dick&nbsp;</span><span class="word">Coin</span>
+      </h1>
+    </div>
+
+    <!-- CA Card -->
+    <div class="ca-card">
+
+      <!-- Character lying on top-right of card -->
+      <img src="lying_transp.png" alt="USDC Hero" class="character">
+
+      <p class="ca-label">Contract Address</p>
+
+      <div class="ca-box" id="caBox" onclick="copyCA()" title="Click to copy">
+        <span class="ca-text">6spG4KykXgtSQepJKssG7nEGfPp3WTZh4pEZ7Fripump</span>
+        <div class="copy-icon" id="copyIcon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </div>
+      </div>
+      <div class="copy-hint">↑ click to copy</div>
+
+    </div><!-- /ca-card -->
+
+    <!-- Buy button -->
+    <a href="https://pump.fun/coin/6spG4KykXgtSQepJKssG7nEGfPp3WTZh4pEZ7Fripump" target="_blank" rel="noopener" class="buy-btn">
+      Buy $USDC
+    </a>
+
+    <!-- DexScreener Chart -->
+    <div class="chart-card">
+      <p class="chart-label">Price Chart</p>
+      <iframe
+        id="dexFrame"
+        class="chart-frame"
+        allowfullscreen
+      ></iframe>
+    </div><!-- /chart-card -->
+
+    <!-- Games section separator -->
+    <div class="section-sep">
+      <div class="section-sep-line"></div>
+      <span class="section-sep-label">Games</span>
+      <div class="section-sep-line"></div>
+    </div>
+
+    <!-- Flappy Dick Game -->
+    <div class="game-card">
+      <p class="game-label">Flappy Dick</p>
+      <canvas id="flappyCanvas" width="480" height="380"></canvas>
+    </div>
+
+    <!-- Ultimate Super Dick Tycoon -->
+    <div class="tycoon-card">
+      <p class="tycoon-label">Ultimate Super Dick Tycoon</p>
+      <div class="tycoon-layout">
+
+        <!-- Left: clicker + stats -->
+        <div class="t-clicker-area">
+          <div class="t-fluid-display">
+            <span class="t-fluid-num" id="tFluidNum">0</span>
+            <span class="t-fluid-unit">Super Fluid</span>
+            <span class="t-fluid-fps" id="tFps">0.0 fluid/sec</span>
+          </div>
+          <div class="t-clicker-wrap" id="tClickerWrap">
+            <div class="t-particles" id="tParticles"></div>
+            <img src="clicker transp.png" class="t-clicker-char" id="tClicker" alt="Click!">
+          </div>
+          <div class="t-click-hint">Tap to produce fluid</div>
+        </div>
+
+        <!-- Right: shop -->
+        <div class="t-shop-area">
+          <p class="t-shop-title">Upgrades</p>
+          <div class="t-upgrade-list" id="tShop"></div>
+        </div>
+
+      </div>
+      <!-- Achievements (hidden until unlocked) -->
+      <div class="t-achieve-section" id="tAchieveSection">
+        <p class="t-achieve-header">Achievements</p>
+        <div class="t-achieve-badges" id="tAchieveBadges"></div>
+      </div>
+    </div>
+
+    <!-- Memes -->
+    <!-- Memes section separator -->
+    <div class="section-sep">
+      <div class="section-sep-line"></div>
+      <span class="section-sep-label">Memes</span>
+      <div class="section-sep-line"></div>
+    </div>
+
+    <div class="meme-card">
+      <p class="meme-label">Memes</p>
+      <div class="meme-ticker" id="memeTicker"></div>
+    </div>
+
+    <!-- Socials -->
+    <div class="socials" style="margin-top:22px;">
+      <a href="https://x.com/ultimatesupadik" target="_blank" rel="noopener" class="social-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        X
+      </a>
+      <a href="https://t.me/ultimatesuperdick" target="_blank" rel="noopener" class="social-btn tg">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        Telegram
+      </a>
+    </div>
+
+  </div><!-- /stack -->
+
+  <script>
+    (function () {
+      const frame = document.getElementById('dexFrame');
+      const DEX_SRC = 'https://dexscreener.com/solana/hp4keqeogfe76hqotgspu54xhnwagjbmt1es5o4hssxg?embed=1&theme=dark&trades=0&info=0';
+      const obs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          frame.src = DEX_SRC;
+          obs.disconnect();
+        }
+      }, { threshold: 0.05 });
+      obs.observe(frame);
+    })();
+  </script>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+  (function () {
+    const UPGRADES = [
+      { id: 'sidekick', name: 'Vibrating Sidekicks', img: 'purp_transp.png',
+        desc: '+0.5 fluid/sec each', baseCost: 15,  costMult: 1.15, cps: 0.5, count: 0, cost: 15 },
+      { id: 'sock',     name: 'The Sock',            img: 'sock_transp.png',
+        desc: '+3 fluid/sec each',   baseCost: 100, costMult: 1.15, cps: 3,   count: 0, cost: 100 },
+      { id: 'permit',   name: 'Public Nudity Permit', img: 'permit_trans.png',
+        desc: '×1.2 all production', baseCost: 500, costMult: 1.30, mult: 1.2, count: 0, cost: 500 },
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: 'gallon',   name: '🏆 The Gallon Club',          desc: '3,785 total fluid',
+        req: () => totalFluid >= 3785, done: false },
+      { id: 'nnn',      name: '💪 No Nut November Survivor', desc: '69 clicks',
+        req: () => totalClicks >= 69,  done: false },
+      { id: 'pressure', name: '🔥 Pressure Cooker',          desc: '10+ fluid/sec',
+        req: () => computeFps() >= 10, done: false },
+    ];
+
+    let fluid = 0, totalFluid = 0, totalClicks = 0;
+
+    // ── persistence ────────────────────────────────────────────
+    function saveState() {
+      localStorage.setItem('tycoon', JSON.stringify({
+        fluid, totalFluid, totalClicks,
+        upgrades: UPGRADES.map(u => ({ count: u.count, cost: u.cost })),
+        achievements: ACHIEVEMENTS.map(a => a.done),
+      }));
+    }
+    function loadState() {
+      try {
+        const s = JSON.parse(localStorage.getItem('tycoon') || 'null');
+        if (!s) return;
+        fluid       = s.fluid       || 0;
+        totalFluid  = s.totalFluid  || 0;
+        totalClicks = s.totalClicks || 0;
+        (s.upgrades || []).forEach((u, i) => {
+          if (UPGRADES[i]) { UPGRADES[i].count = u.count || 0; UPGRADES[i].cost = u.cost || UPGRADES[i].baseCost; }
+        });
+        (s.achievements || []).forEach((done, i) => {
+          if (ACHIEVEMENTS[i] && done) {
+            ACHIEVEMENTS[i].done = true;
+            achieveSect.classList.add('t-visible');
+            const badge = document.createElement('div');
+            badge.className = 't-achieve-badge';
+            badge.innerHTML =
+              '<span class="t-badge-name">' + ACHIEVEMENTS[i].name + '</span>' +
+              '<span class="t-badge-desc">' + ACHIEVEMENTS[i].desc + '</span>';
+            achieveBadg.appendChild(badge);
+          }
+        });
+      } catch (_) {}
+    }
+
+    function computeMult() {
+      const p = UPGRADES.find(u => u.id === 'permit');
+      return Math.pow(1.2, p.count);
+    }
+    function computeFps() {
+      const mult = computeMult();
+      return UPGRADES.filter(u => u.cps).reduce((s, u) => s + u.cps * u.count, 0) * mult;
+    }
+    function fmt(n) {
+      n = Math.max(0, n);
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+      return Math.floor(n).toLocaleString();
+    }
+
+    const fluidNumEl  = document.getElementById('tFluidNum');
+    const fpsEl       = document.getElementById('tFps');
+    const shopEl      = document.getElementById('tShop');
+    const achieveSect = document.getElementById('tAchieveSection');
+    const achieveBadg = document.getElementById('tAchieveBadges');
+    const clickerEl   = document.getElementById('tClicker');
+    const wrapEl      = document.getElementById('tClickerWrap');
+    const particlesEl = document.getElementById('tParticles');
+
+    // Track last affordability to avoid rebuilding shop every frame
+    let lastAff = UPGRADES.map(() => false);
+
+    function buildShop() {
+      shopEl.innerHTML = '';
+      UPGRADES.forEach(u => {
+        const can = fluid >= u.cost;
+        const item = document.createElement('div');
+        item.className = 't-upgrade-item' + (can ? ' t-affordable' : '');
+        item.innerHTML =
+          '<img class="t-upgrade-img" src="' + u.img + '" alt="' + u.name + '">' +
+          '<div class="t-upgrade-info">' +
+            '<div class="t-upgrade-name">' + u.name + '</div>' +
+            '<div class="t-upgrade-desc">' + u.desc + '</div>' +
+            '<div class="t-upgrade-owned">Owned: ' + u.count + '</div>' +
+          '</div>' +
+          '<div class="t-upgrade-buy">' +
+            '<div class="t-upgrade-cost">' + fmt(u.cost) + '</div>' +
+            '<button class="t-upgrade-btn"' + (can ? '' : ' disabled') + '>BUY</button>' +
+          '</div>';
+        item.querySelector('.t-upgrade-btn').addEventListener('click', () => {
+          if (fluid < u.cost) return;
+          fluid -= u.cost;
+          u.count++;
+          u.cost = Math.ceil(u.baseCost * Math.pow(u.costMult, u.count));
+          buildShop();
+          saveState();
+        });
+        shopEl.appendChild(item);
+      });
+      lastAff = UPGRADES.map(u => fluid >= u.cost);
+    }
+
+    function doClick(cx, cy) {
+      const mult = computeMult();
+      const val  = Math.max(1, mult);
+      fluid      += val;
+      totalFluid += val;
+      totalClicks++;
+
+      clearTimeout(clickerEl._ct);
+      clickerEl.classList.add('t-clicked');
+      clickerEl._ct = setTimeout(() => clickerEl.classList.remove('t-clicked'), 150);
+
+      const p = document.createElement('div');
+      p.className = 't-float';
+      p.textContent = '+' + (val < 2 ? val.toFixed(1) : Math.floor(val));
+      const r = wrapEl.getBoundingClientRect();
+      p.style.left = (cx - r.left - 14) + 'px';
+      p.style.top  = (cy - r.top  -  8) + 'px';
+      particlesEl.appendChild(p);
+      setTimeout(() => p.remove(), 800);
+    }
+
+    clickerEl.addEventListener('click', e => doClick(e.clientX, e.clientY));
+    clickerEl.addEventListener('touchstart', e => {
+      e.preventDefault();
+      const t = e.touches[0];
+      doClick(t.clientX, t.clientY);
+    }, { passive: false });
+
+    function unlockAchievement(a) {
+      achieveSect.classList.add('t-visible');
+      const badge = document.createElement('div');
+      badge.className = 't-achieve-badge';
+      badge.innerHTML =
+        '<span class="t-badge-name">' + a.name + '</span>' +
+        '<span class="t-badge-desc">' + a.desc + '</span>';
+      achieveBadg.appendChild(badge);
+    }
+
+    let lastTick = performance.now();
+    let prevFluidStr = '', prevFpsStr = '';
+    function tick(now) {
+      const dt   = Math.min((now - lastTick) / 1000, 0.1);
+      lastTick   = now;
+      const fps  = computeFps();
+      const gain = fps * dt;
+      if (gain > 0) { fluid += gain; totalFluid += gain; }
+
+      const fs = fmt(fluid);
+      if (fs !== prevFluidStr) { fluidNumEl.textContent = fs; prevFluidStr = fs; }
+      const fp = fps.toFixed(1) + ' fluid/sec';
+      if (fp !== prevFpsStr)   { fpsEl.textContent = fp;   prevFpsStr = fp; }
+
+      const aff = UPGRADES.map(u => fluid >= u.cost);
+      if (aff.some((a, i) => a !== lastAff[i])) buildShop();
+
+      ACHIEVEMENTS.forEach(a => {
+        if (!a.done && a.req()) { a.done = true; unlockAchievement(a); }
+      });
+
+      requestAnimationFrame(tick);
+    }
+
+    loadState();
+    buildShop();
+    setInterval(saveState, 5000);
+    requestAnimationFrame(tick);
+  })();
+  </script>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    $USDC is a memecoin with no intrinsic value or financial expectation. Not affiliated with USDC stablecoin. Not financial advice. Memecoins involve extreme risk of loss. Always do your own research.
+  </div>
+
+  <script>
+    const CA = '6spG4KykXgtSQepJKssG7nEGfPp3WTZh4pEZ7Fripump';
+    const COPY_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    const CHECK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+    let resetTimer;
+
+    function copyCA() {
+      const doShow = () => {
+        const box = document.getElementById('caBox');
+        const icon = document.getElementById('copyIcon');
+        const toast = document.getElementById('toast');
+        box.classList.add('copied');
+        icon.innerHTML = CHECK_SVG;
+        toast.classList.add('show');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          box.classList.remove('copied');
+          icon.innerHTML = COPY_SVG;
+          toast.classList.remove('show');
+        }, 2000);
+      };
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(CA).then(doShow).catch(() => { fallback(); doShow(); });
+      } else {
+        fallback();
+        doShow();
+      }
+    }
+
+    function fallback() {
+      const el = Object.assign(document.createElement('textarea'), {
+        value: CA,
+        style: 'position:fixed;opacity:0;pointer-events:none;'
+      });
+      document.body.appendChild(el);
+      el.focus(); el.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(el);
+    }
+  </script>
+
+  <script>
+  (function () {
+    const canvas = document.getElementById('flappyCanvas');
+    const ctx    = canvas.getContext('2d');
+    const W = 480, H = 380;
+    // Match canvas internal resolution to CSS displayed size × DPR for sharp rendering
+    (function sharpCanvas() {
+      const dpr  = window.devicePixelRatio || 1;
+      const cssW = canvas.getBoundingClientRect().width;
+      const cssH = canvas.getBoundingClientRect().height;
+      if (!cssW) { requestAnimationFrame(sharpCanvas); return; }
+      canvas.width  = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(cssW * dpr / W, 0, 0, cssH * dpr / H, 0, 0);
+    })();
+
+    // ── constants ──────────────────────────────────────────────
+    const G         = 0.19;   // gravity per frame (at 60fps)
+    const FLAP_V    = -5.8;   // upward velocity on flap
+    const PIPE_SPD  = 1.55;   // horizontal pipe speed
+    const GAP       = 205;    // gap between top/bottom pipe
+    const PIPE_W    = 64;     // pipe width
+    const CAP_H     = 26;     // pipe cap height
+    const CAP_EXTRA = 14;     // cap overhang each side
+    const BIRD_X    = 110;    // fixed horizontal position
+    const BIRD_W    = 80;     // render width
+    const BIRD_H    = 66;     // render height
+    const HIT_W     = 34;     // hitbox half-width (forgiving)
+    const HIT_H     = 22;     // hitbox half-height (forgiving)
+    const SPAWN_INT = 132;    // normalized-frames between pipe spawns
+    const MAX_FALL  = 6.5;    // terminal velocity
+
+    // ── state ──────────────────────────────────────────────────
+    let state = 'idle';       // 'idle' | 'playing' | 'dead'
+    let birdY, birdVY;
+    let pipes = [];
+    let score, best = +(localStorage.getItem('flappyBest') || 0);
+    let spawnAcc = 0, lastFrameTs = 0, rafId;
+
+    // ── assets ─────────────────────────────────────────────────
+    const birdImg = new Image();
+    birdImg.src = 'flying_transp.png';
+
+    // ── helpers ────────────────────────────────────────────────
+    function rrect(x, y, w, h, tl, tr, br, bl) {
+      ctx.beginPath();
+      ctx.moveTo(x + tl, y);
+      ctx.lineTo(x + w - tr, y);    ctx.quadraticCurveTo(x + w, y,     x + w, y + tr);
+      ctx.lineTo(x + w, y + h - br); ctx.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+      ctx.lineTo(x + bl, y + h);    ctx.quadraticCurveTo(x,     y + h, x,     y + h - bl);
+      ctx.lineTo(x, y + tl);        ctx.quadraticCurveTo(x,     y,     x + tl, y);
+      ctx.closePath();
+    }
+
+    function pipeGrad(x, w, light) {
+      const g = ctx.createLinearGradient(x, 0, x + w, 0);
+      if (light) {
+        g.addColorStop(0,   '#0D2A6A'); g.addColorStop(0.22, '#2255B8');
+        g.addColorStop(0.78,'#2055BC'); g.addColorStop(1,    '#0C2360');
+      } else {
+        g.addColorStop(0,   '#091E4A'); g.addColorStop(0.25, '#173C88');
+        g.addColorStop(0.75,'#163A8A'); g.addColorStop(1,    '#081840');
+      }
+      return g;
+    }
+
+    // ── game functions ─────────────────────────────────────────
+    function reset() {
+      birdY       = H * 0.44;
+      birdVY      = 0;
+      pipes       = [];
+      score       = 0;
+      spawnAcc    = SPAWN_INT - 50;
+      lastFrameTs = 0;
+    }
+
+    function flap() {
+      if (state === 'idle' || state === 'dead') {
+        reset();
+        state  = 'playing';
+        birdVY = FLAP_V;
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      birdVY = FLAP_V;
+    }
+
+    function spawnPipe() {
+      const minH = 75, maxH = H - GAP - 75;
+      pipes.push({ x: W + 20, topH: minH + Math.random() * (maxH - minH), passed: false });
+    }
+
+    function collides() {
+      const bx1 = BIRD_X - HIT_W, bx2 = BIRD_X + HIT_W;
+      const by1 = birdY  - HIT_H, by2 = birdY  + HIT_H;
+      if (by1 < 1 || by2 > H - 1) return true;
+      for (const p of pipes) {
+        const px1 = p.x + 4, px2 = p.x + PIPE_W - 4;
+        if (bx2 > px1 && bx1 < px2) {
+          if (by1 < p.topH || by2 > p.topH + GAP) return true;
+        }
+      }
+      return false;
+    }
+
+    // ── drawing ────────────────────────────────────────────────
+    function drawBg() {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0,    '#0F3070');
+      g.addColorStop(0.40, '#3182CC');
+      g.addColorStop(0.72, '#55A8DC');
+      g.addColorStop(1,    '#AADAF5');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      // Atmospheric vignette
+      const v = ctx.createRadialGradient(W/2, H/2, H*0.3, W/2, H/2, H*0.85);
+      v.addColorStop(0, 'rgba(0,0,0,0)');
+      v.addColorStop(1, 'rgba(4,12,38,0.38)');
+      ctx.fillStyle = v;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawPipes() {
+      for (const p of pipes) {
+        const bx = p.x, cx = bx - CAP_EXTRA / 2, cw = PIPE_W + CAP_EXTRA;
+
+        // ── top pipe ──
+        ctx.fillStyle = pipeGrad(bx, PIPE_W, false);
+        ctx.fillRect(bx, 0, PIPE_W, p.topH - CAP_H);
+
+        ctx.fillStyle = pipeGrad(cx, cw, true);
+        rrect(cx, p.topH - CAP_H, cw, CAP_H, 0, 0, 7, 7);
+        ctx.fill();
+
+        // highlight
+        ctx.fillStyle = 'rgba(255,255,255,0.07)';
+        ctx.fillRect(bx + 5, 0, 10, p.topH - CAP_H);
+
+        // ── bottom pipe ──
+        const bot = p.topH + GAP;
+        ctx.fillStyle = pipeGrad(cx, cw, true);
+        rrect(cx, bot, cw, CAP_H, 7, 7, 0, 0);
+        ctx.fill();
+
+        ctx.fillStyle = pipeGrad(bx, PIPE_W, false);
+        ctx.fillRect(bx, bot + CAP_H, PIPE_W, H - bot - CAP_H);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.07)';
+        ctx.fillRect(bx + 5, bot + CAP_H, 10, H - bot - CAP_H);
+      }
+    }
+
+    function drawBird() {
+      ctx.save();
+      const tilt = Math.min(Math.max(birdVY * 0.044, -0.42), 0.88);
+      ctx.translate(BIRD_X, birdY);
+      ctx.rotate(tilt);
+      if (birdImg.complete && birdImg.naturalWidth) {
+        ctx.drawImage(birdImg, -BIRD_W / 2, -BIRD_H / 2, BIRD_W, BIRD_H);
+      }
+      ctx.restore();
+    }
+
+    function drawScore() {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.font = 'bold 38px Outfit, sans-serif';
+      ctx.fillText(score, W / 2 + 2, 52);
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.fillText(score, W / 2, 50);
+    }
+
+    function drawOverlay(lines, sub) {
+      // dim background
+      ctx.fillStyle = 'rgba(7,22,68,0.62)';
+      ctx.fillRect(0, 0, W, H);
+
+      // panel
+      const pw = 310, ph = sub.length * 38 + 100, px = (W - pw) / 2, py = H / 2 - ph / 2;
+      ctx.fillStyle = 'rgba(10,28,80,0.80)';
+      rrect(px, py, pw, ph, 16, 16, 16, 16);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(60,130,255,0.28)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      let cy = py + 52;
+      for (const [text, style] of lines) {
+        ctx.font   = style.font;
+        ctx.fillStyle = style.color;
+        ctx.fillText(text, W / 2, cy);
+        cy += style.gap || 44;
+      }
+      for (const [text, style] of sub) {
+        ctx.font   = style.font;
+        ctx.fillStyle = style.color;
+        ctx.fillText(text, W / 2, cy);
+        cy += style.gap || 34;
+      }
+    }
+
+    function drawIdle() {
+      drawOverlay(
+        [['FLAPPY DICK', { font: 'bold 36px Outfit,sans-serif', color: '#fff', gap: 48 }]],
+        [['CLICK  ·  SPACE  ·  TAP', { font: '600 13px Manrope,sans-serif', color: 'rgba(168,220,239,0.75)' }]]
+      );
+    }
+
+    function drawDead() {
+      drawOverlay(
+        [
+          ['GAME OVER',            { font: 'bold 34px Outfit,sans-serif', color: '#fff',         gap: 46 }],
+          ['Score  ' + score,      { font: 'bold 24px Outfit,sans-serif', color: '#A8DCEF',      gap: 36 }],
+          ['Best   ' + best,       { font: '600 18px Outfit,sans-serif',  color: 'rgba(168,220,239,0.6)', gap: 50 }],
+        ],
+        [['CLICK  ·  SPACE  ·  TAP TO RETRY', { font: '600 12px Manrope,sans-serif', color: 'rgba(168,220,239,0.6)' }]]
+      );
+    }
+
+    // ── main loop ──────────────────────────────────────────────
+    function tick(ts) {
+      // delta-time: normalize to 1.0 = one 60fps frame
+      const rawDt = lastFrameTs ? (ts - lastFrameTs) / (1000 / 60) : 1;
+      const dt = Math.min(rawDt, 3); // cap to handle tab-switch spikes
+      lastFrameTs = ts;
+
+      // physics (all scaled by dt so frame-rate independent)
+      birdVY += G * dt;
+      if (birdVY > MAX_FALL) birdVY = MAX_FALL;
+      birdY  += birdVY * dt;
+
+      // time-based pipe spawning
+      spawnAcc += dt;
+      if (spawnAcc >= SPAWN_INT) {
+        spawnPipe();
+        spawnAcc -= SPAWN_INT;
+      }
+
+      for (const p of pipes) {
+        p.x -= PIPE_SPD * dt;
+        if (!p.passed && p.x + PIPE_W < BIRD_X) { score++; p.passed = true; }
+      }
+      pipes = pipes.filter(p => p.x > -PIPE_W - CAP_EXTRA);
+
+      if (collides()) {
+        state = 'dead';
+        if (score > best) { best = score; localStorage.setItem('flappyBest', best); }
+      }
+
+      // render
+      drawBg();
+      drawPipes();
+      drawBird();
+      if (state === 'playing') drawScore();
+      if (state === 'dead')    { drawScore(); drawDead(); }
+
+      if (state === 'playing') rafId = requestAnimationFrame(tick);
+    }
+
+    // ── initial render ─────────────────────────────────────────
+    reset();
+    drawBg();
+    drawBird();
+    drawIdle();
+
+    // ── input ──────────────────────────────────────────────────
+    canvas.addEventListener('click', flap);
+    canvas.addEventListener('touchstart', e => { e.preventDefault(); flap(); }, { passive: false });
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); flap(); }
+    });
+  })();
+  </script>
+
+  <script>
+    (function () {
+      const DATE = '2026-06-08_22-14-03';
+      const all  = Array.from({ length: 52 }, (_, i) => `memes/photo_${i + 1}_${DATE}.jpg`);
+      const row1 = all.slice(0, 26);
+      const row2 = all.slice(26);
+      const ticker = document.getElementById('memeTicker');
+
+      function makeTrack(files, cls) {
+        const track = document.createElement('div');
+        track.className = 'meme-track ' + cls;
+        [...files, ...files].forEach(src => {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = '';
+          img.loading = 'lazy';
+          track.appendChild(img);
+        });
+        return track;
+      }
+
+      ticker.appendChild(makeTrack(row1, 'go-left'));
+      ticker.appendChild(makeTrack(row2, 'go-right'));
+    })();
+  </script>
+
+  <!-- Music player logic -->
+  <script>
+    (function () {
+      const audio    = document.getElementById('bgMusic');
+      const btn      = document.getElementById('music-toggle');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause= document.getElementById('icon-pause');
+      const volSlider= document.getElementById('music-vol');
+      const player   = document.getElementById('music-player');
+
+      // Initial volume
+      audio.volume = 0.70;
+
+      function syncIcons() {
+        const playing = !audio.paused;
+        iconPlay.style.display  = playing ? 'none'  : '';
+        iconPause.style.display = playing ? ''      : 'none';
+        player.classList.toggle('playing', playing);
+      }
+
+      // Update slider gradient fill
+      function updateSliderTrack(val) {
+        volSlider.style.setProperty('--val', val + '%');
+      }
+      updateSliderTrack(70);
+
+      btn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+        syncIcons();
+      });
+
+      volSlider.addEventListener('input', () => {
+        const v = +volSlider.value;
+        audio.volume = v / 100;
+        updateSliderTrack(v);
+        // If volume turned up from 0 while paused, auto-play
+        if (v > 0 && audio.paused) {
+          audio.play().catch(() => {});
+          syncIcons();
+        }
+        // Treat 0 volume as muted/paused visually
+        if (v === 0) {
+          iconPlay.style.display  = '';
+          iconPause.style.display = 'none';
+        }
+      });
+
+      audio.addEventListener('play',  syncIcons);
+      audio.addEventListener('pause', syncIcons);
+
+      // Try immediate autoplay; if browser blocks it, play on first interaction
+      audio.play().then(syncIcons).catch(() => {
+        function tryAutoplay() {
+          if (audio.paused) audio.play().then(syncIcons).catch(() => {});
+          document.removeEventListener('click',      tryAutoplay);
+          document.removeEventListener('keydown',    tryAutoplay);
+          document.removeEventListener('touchstart', tryAutoplay);
+        }
+        document.addEventListener('click',      tryAutoplay);
+        document.addEventListener('keydown',    tryAutoplay);
+        document.addEventListener('touchstart', tryAutoplay);
+      });
+    })();
+  </script>
+
+</body>
+</html>
